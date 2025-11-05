@@ -1,0 +1,70 @@
+{% extends 'EventWebSite/base.html' %}
+
+{% load static %}
+
+{% block title %}
+    <title>EV-System | Confirm Events</title>
+{% endblock %}
+
+{% block loadcss %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4">Step 3: Confirm Payment</h2>
+
+    <!-- معلومات الدفع -->
+    <div class="card p-4 mb-4">
+        <h5 class="mb-3 text-success">Payment Info</h5>
+        <div class="row">
+            <div class="col-md-6">
+                <strong>Name on Card:</strong> {{ payment_info.name_on_card }}
+            </div>
+            <div class="col-md-6">
+                <strong>Card Number:</strong> **** **** **** {{ payment_info.card_number|slice:"-4:" }}
+            </div>
+            <div class="col-md-6">
+                <strong>CVV:</strong>  {{ payment_info.cvv }}
+            </div>
+        </div>
+    </div>
+
+    <!-- معلومات الحدث -->
+    <div class="card p-4 mb-4">
+        <h5 class="mb-3 text-success">Event Info</h5>
+        <p><strong>Event:</strong> {{ event.event_name }}</p>
+        <p><strong>Fee:</strong> ${{ event.fees }}</p>
+    </div>
+
+    <!-- المجموع النهائي -->
+    <form method="POST">
+        {% csrf_token %}
+        <div class="mb-4">
+            <label class="form-label fw-bold">Total Amount</label>
+            <input type="text" class="form-control" value="${{ event.fees }}" readonly>
+            <input type="hidden" name="total_amount" value="{{ event.fees }}">
+        </div>
+
+        <button type="submit" class="btn btn-success">Confirm & Pay</button>
+    </form>
+</div>
+{% block loadScript %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    icon: "{% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}info{% endif %}",
+                    title: "{{ message|escapejs }}",
+                    showConfirmButton: false,
+                    timer: 2500
+                });
+            {% endfor %}
+        {% endif %}
+    });
+</script>
+{% endblock %}
+
+{% endblock %}

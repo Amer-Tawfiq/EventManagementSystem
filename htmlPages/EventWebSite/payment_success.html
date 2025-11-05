@@ -1,0 +1,32 @@
+{% extends 'EventWebSite/base.html' %}
+
+{% block title %}
+<title>Payment Successful</title>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <h1 class="text-success mb-4">Payment Successful!</h1>
+    <p>Thank you for registering.</p>
+    <a href="{% url 'event_detail' %}" class="btn btn-primary mt-3">Back to Events</a>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+window.onload = function() {
+    {% if messages %}
+        {% for message in messages %}
+            Swal.fire({
+                title: 'Success!',
+                text: '{{ message }}',
+                icon: 'success',
+                confirmButtonText: 'OK'
+            });
+        {% endfor %}
+    {% endif %}
+};
+</script>
+{% endblock %}

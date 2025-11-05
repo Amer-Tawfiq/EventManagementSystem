@@ -1,0 +1,21 @@
+# 🐍 Python - استثناء مجلدات البيئة الافتراضية
+venv/
+env/
+.venv/
+.env
+ENV/
+
+# 📦 مجلدات البايثون المترجمة
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+
+# 🚫 استثناء مجلدات الترحيلات (Django Migrations)
+*/migrations/
+*/migrations/*
+!*/migrations/__init__.py
+
+
+db.sqlite3

@@ -1,0 +1,162 @@
+{% extends 'Administrator/administrator_base.html' %}
+{% load static %}
+
+{% block title %}
+<title>Event Committee</title>
+{% endblock %}
+
+{% block loadcss %}
+<style>
+    .main_detail_container {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin: 1rem;
+    }
+
+    #table_title {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+    }
+
+    .committee-status {
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        position: relative;
+    }
+
+    .committee-status.checked {
+        background-color: #074d32;
+    }
+
+    .committee-status.unchecked {
+        background-color: #dee2e6;
+    }
+
+    .committee-status.checked::after {
+        content: "✓";
+        color: white;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+    }
+
+    .table-responsive {
+        margin-top: 1.5rem;
+        max-height: 400px; /* Set the max height for the scrolling container */
+        max-width: 70%; /* Set the max height for the scrolling container */
+        overflow-x: auto; /* Enable horizontal scrolling */
+        overflow-y: auto; /* Enable vertical scrolling */
+    }
+
+    .table-striped {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+    }
+
+    .table-striped th,
+    .table-striped td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #dee2e6;
+        white-space: nowrap;
+    }
+
+    .table-striped th {
+        background-color: #074d32;
+        color: white;
+        font-weight: 600;
+        white-space: nowrap;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .table-striped tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .committee-status-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+        .main_detail_container {
+            padding: 1rem;
+            margin: 0.5rem;
+        }
+        
+        .committee-status {
+            width: 20px;
+            height: 20px;
+        }
+
+        .table-responsive {
+            max-height: 300px; /* Adjust the max height for smaller screens */
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="main">
+    <div class="main_detail_container">
+        <h1 id="table_title" class="mb-4">Event Committee Members</h1>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover w-100">
+                <thead>
+                    <tr>
+                        <th>Reg No</th>
+                        <th>Committee ID</th>
+                        <th>Name</th>
+                        <th>Contact No</th>
+                        <th>Email</th>
+                        <th>College</th>
+                        <th>Stream</th>
+                        <th>Year</th>
+                        <th>Sponsorship</th>
+                        <th>Publicity</th>
+                        <th>Creative</th>
+                        <th>Technical</th>
+                        <th>Volunteering</th>
+                        <th>Logistics</th>
+                        <th>Graphics</th>
+                        <th>Event Mgmt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member in committee %}
+                    <tr>
+                        <td>{{ member.reg_no }}</td>
+                        <td>{{ member.committee_id }}</td>
+                        <td>{{ member.reg_no__fname }} {{ member.reg_no__lname }}</td>
+                        <td>{{ member.reg_no__contect_no }}</td>
+                        <td>{{ member.reg_no__email }}</td>
+                        <td>{{ member.reg_no__clg__clg_name }}</td>
+                        <td>{{ member.reg_no__stream__stream_name }}</td>
+                        <td>{{ member.yearOfStudy }}</td>
+                        <td><div class="committee-status {% if member.in_sponsorship %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_publicity %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_criative %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_technical %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_volunteering %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_logistics %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_graphics %}checked{% else %}unchecked{% endif %}"></div></td>
+                        <td><div class="committee-status {% if member.in_eventManagement %}checked{% else %}unchecked{% endif %}"></div></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
